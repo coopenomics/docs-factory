@@ -9,6 +9,73 @@ import type { IDecisionVotes } from '../Sources'
 import { formatDateTime } from '../Utils'
 import { splitCreatedAt } from '../Utils/documentCreatedAt'
 
+/** Действие голоса или снятия голоса из истории цепи — нужные подсчёту поля. */
+export interface IVoteAction {
+  block_num?: number | string
+  global_sequence?: number | string
+  data: { username?: string, member?: string }
+}
+
+interface IVoteEntry {
+  action: IVoteAction
+  kind: 'for' | 'against' | 'cancel'
+}
+
+/** Порядок действий в цепи: блок, затем сквозной номер действия внутри цепи. */
+function chainOrder(a: IVoteAction, b: IVoteAction): number {
+  const block = Number(a.block_num ?? 0) - Number(b.block_num ?? 0)
+  if (block !== 0)
+    return block
+  if (a.global_sequence == null || b.global_sequence == null)
+    return 0
+  const left = BigInt(a.global_sequence)
+  const right = BigInt(b.global_sequence)
+  return left === right ? 0 : left < right ? -1 : 1
+}
+
+/**
+ * Действующие голоса по решению совета.
+ *
+ * Член совета снимает свой голос действием `cancelvote`: снятие аннулирует
+ * последний действующий голос этого члена совета, и в протоколе от него не
+ * остаётся следа, пока он не проголосует снова. Голоса считаются по истории
+ * действий, а не по строке решения: когда голосование и утверждение
+ * проходят в одном блоке, строки решения в цепи уже нет.
+ *
+ * Без снятий результат равен числу действий «за» и «против», как до
+ * появления снятия голоса, поэтому старые протоколы пересобираются теми же.
+ */
+export function activeDecisionVotes(votesFor: IVoteAction[], votesAgainst: IVoteAction[], cancels: IVoteAction[]): IDecisionVotes {
+  const entries: IVoteEntry[] = [
+    ...votesFor.map(action => ({ action, kind: 'for' as const })),
+    ...votesAgainst.map(action => ({ action, kind: 'against' as const })),
+    ...cancels.map(action => ({ action, kind: 'cancel' as const })),
+  ].sort((a, b) => chainOrder(a.action, b.action))
+
+  const active = new Map<string, Array<'for' | 'against'>>()
+  for (const { action, kind } of entries) {
+    const member = String(action.data.username ?? action.data.member ?? '')
+    const votes = active.get(member) ?? []
+    if (kind === 'cancel')
+      votes.pop()
+    else
+      votes.push(kind)
+    active.set(member, votes)
+  }
+
+  let votes_for = 0
+  let votes_against = 0
+  for (const votes of active.values()) {
+    for (const side of votes) {
+      if (side === 'for')
+        votes_for++
+      else
+        votes_against++
+    }
+  }
+  return { votes_for, votes_against }
+}
+
 /**
  * Решение совета по голосам из действий цепи. Заседание совета заочное:
  * повестку получают все члены совета, и все они участвуют в заседании. Кто не
