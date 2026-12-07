@@ -38,6 +38,7 @@ import type { CooperativeData } from '../Models/Cooperative'
 import { Cooperative as CooperativeModel } from '../Models/Cooperative'
 import { Entrepreneur } from '../Models/Entrepreneur'
 import { DocDataService } from '../Services/DocData'
+import { type IVoteAction, activeDecisionVotes } from '../Format/votes'
 import DataService from '../Services/Databazor/DataService'
 import { Registry } from '../Templates/registry'
 import type { IOrganizationData } from '..'
@@ -275,16 +276,23 @@ export class FactorySources {
   /**
    * Голоса по решению совета — из действий, а не из дельт таблиц: когда
    * голосование и утверждение с удалением записи проходят в одном блоке,
-   * промежуточных дельт нет, и по таблице видно лишь удаление.
+   * промежуточных дельт нет, и по таблице видно лишь удаление. Снятый
+   * членом совета голос не считается (см. `activeDecisionVotes`).
    */
   async decisionVotes(coopname: string, decision_id: number): Promise<IDecisionVotes> {
-    const votesFor = await this.chain.getActions({
-      account: SovietContract.contractName.production,
-      name: SovietContract.Actions.Decisions.VoteFor.actionName,
-      data: { decision_id: String(decision_id), coopname },
-    })
+    const data = { decision_id: String(decision_id), coopname }
+    const actionsOf = async (name: string): Promise<IVoteAction[]> =>
+      (await this.chain.getActions<IVoteAction>({ account: SovietContract.contractName.production, name, data })) ?? []
 
-    if (!votesFor || votesFor.length === 0) {
+    const [votesFor, votesAgainst, cancels] = await Promise.all([
+      actionsOf(SovietContract.Actions.Decisions.VoteFor.actionName),
+      actionsOf(SovietContract.Actions.Decisions.VoteAgainst.actionName),
+      actionsOf(SovietContract.Actions.Decisions.CancelVote.actionName),
+    ])
+
+    const votes = activeDecisionVotes(votesFor, votesAgainst, cancels)
+
+    if (votes.votes_for === 0) {
       const query = JSON.stringify({
         'account': SovietContract.contractName.production,
         'name': SovietContract.Actions.Decisions.VoteFor.actionName,
@@ -295,13 +303,7 @@ export class FactorySources {
       throw new Error(`Голоса за решение не найдены ${query}`)
     }
 
-    const votesAgainst = await this.chain.getActions({
-      account: SovietContract.contractName.production,
-      name: SovietContract.Actions.Decisions.VoteAgainst.actionName,
-      data: { decision_id: String(decision_id), coopname },
-    })
-
-    return { votes_for: votesFor.length, votes_against: votesAgainst ? votesAgainst.length : 0 }
+    return votes
   }
 
   /**
