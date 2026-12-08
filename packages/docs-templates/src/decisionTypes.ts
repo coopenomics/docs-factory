@@ -140,7 +140,7 @@ export const decisionTypesRegistry: Record<string, IDecisionTypeInfo> = {
   mktretrn: {
     type: 'mktretrn',
     title: 'Отмена сделки по гарантийному возврату',
-    description: 'Заявление оператора кооперативного участка об отмене сделки: имущество принято на участке по рекламации пайщика, совет отменяет сделку и восстанавливает паевой и членский взносы.',
+    description: 'Заявление оператора кооперативного участка об отмене сделки: имущество принято на участке по рекламации пайщика, совет отменяет сделку и восстанавливает паевой взнос.',
     protocol_registry_id: MarketplaceReturnCancelDecision.registry_id,
     extension: 'market',
   },
