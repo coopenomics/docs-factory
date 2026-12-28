@@ -101,8 +101,8 @@ export const approvalTypesRegistry: Record<string, IApprovalTypeInfo> = {
   },
   createdebt: {
     type: 'createdebt',
-    title: 'Заявление на ссуду по программе «Благорост»',
-    description: 'Заявление пайщика на получение ссуды под будущее задание в программе «Благорост».',
+    title: 'Заявление на заём по программе «Благорост»',
+    description: 'Заявление пайщика на получение займа под будущее задание в программе «Благорост».',
     callback_contract: 'capital',
     callback_action_approve: 'approvedebt',
     extension: 'capital',
