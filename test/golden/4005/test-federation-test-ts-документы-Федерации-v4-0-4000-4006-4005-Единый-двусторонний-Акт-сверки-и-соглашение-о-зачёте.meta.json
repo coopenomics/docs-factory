@@ -1,0 +1,60 @@
+{
+  "title": "Акт сверки взаимных расчётов и соглашение о зачёте встречных обязательств",
+  "lang": "ru",
+  "registry_id": 4005,
+  "generator": "coopjs",
+  "links": [],
+  "version": "<package-version>",
+  "coopname": "voskhod",
+  "username": "ant",
+  "created_at": "2026-10-28T09:00:00.000Z",
+  "block_num": 0,
+  "timezone": "Europe/Moscow",
+  "act_number": "АСФ-2026-12-0001",
+  "period_id": "2026-12",
+  "agreement_number": "ФЕД-2026-0001",
+  "agreement_date": "01.12.2026",
+  "edge_key": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b",
+  "peer_full_name": "Потребительский кооператив «СОДРУЖЕСТВО»",
+  "peer_ogrn": "1247700999888",
+  "peer_inn": "7701234567",
+  "peer_chairman_full_name": "Соколов Сергей Сергеевич",
+  "peer_account": "sodruzhestvo",
+  "unit": "RUB",
+  "limit_mode": "clearing",
+  "open_balance_limit": "100000.0000 RUB",
+  "from_seq": "1",
+  "to_seq": "2",
+  "ledger_chain_hash": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+  "outbound_total": "100000.0000",
+  "inbound_total": "85000.0000",
+  "offset_amount": "85000.0000",
+  "net_amount": "15000.0000",
+  "net_creditor_name": "в пользу Стороны 2",
+  "payment_days": 5,
+  "by_app": [
+    {
+      "app": "marketplace",
+      "count": 2,
+      "outbound_total": "100000.0000",
+      "inbound_total": "85000.0000"
+    }
+  ],
+  "entries": [
+    {
+      "seq": "1",
+      "app": "marketplace",
+      "direction": "outbound",
+      "amount": "100000.0000",
+      "doc_hash": "aaaa1111222233334444555566667777888899990000aaaabbbbccccddddeeee"
+    },
+    {
+      "seq": "2",
+      "app": "marketplace",
+      "direction": "inbound",
+      "amount": "85000.0000",
+      "doc_hash": "bbbb1111222233334444555566667777888899990000aaaabbbbccccddddeeee"
+    }
+  ],
+  "builder": "1.0"
+}

@@ -1,0 +1,19 @@
+{
+  "title": "Протокол Совета о возобновлении федеративной связи",
+  "lang": "ru",
+  "registry_id": 4003,
+  "generator": "coopjs",
+  "links": [],
+  "version": "<package-version>",
+  "coopname": "voskhod",
+  "username": "ant",
+  "created_at": "2026-10-28T09:00:00.000Z",
+  "block_num": 0,
+  "timezone": "Europe/Moscow",
+  "decision_id": 1,
+  "edge_key": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b",
+  "peer_full_name": "Потребительский кооператив «СОДРУЖЕСТВО»",
+  "peer_account": "sodruzhestvo",
+  "reason": "снятие ограничений по расчётному счёту и восстановление штатного режима расчётов",
+  "builder": "1.0"
+}
