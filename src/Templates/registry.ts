@@ -110,6 +110,13 @@ import * as EducationConvertStatement from './3011.EducationConvertStatement'
 import * as EducationGuaranteeStatement from './3013.EducationGuaranteeStatement'
 import * as EducationGuaranteeDecision from './3014.EducationGuaranteeDecision'
 import * as EducationShareWithdrawStatement from './3015.EducationShareWithdrawStatement'
+import * as FederationAgreement from './4000.FederationAgreement'
+import * as FederationLinkDecision from './4001.FederationLinkDecision'
+import * as FederationPauseDecision from './4002.FederationPauseDecision'
+import * as FederationResumeDecision from './4003.FederationResumeDecision'
+import * as FederationSuspendDecision from './4004.FederationSuspendDecision'
+import * as FederationReconciliationAct from './4005.FederationReconciliationAct'
+import * as FederationPropertyTransferAct from './4006.FederationPropertyTransferAct'
 
 export const Registry = {
   1: WalletAgreement,
@@ -210,4 +217,11 @@ export const Registry = {
   3013: EducationGuaranteeStatement,
   3014: EducationGuaranteeDecision,
   3015: EducationShareWithdrawStatement,
+  4000: FederationAgreement,
+  4001: FederationLinkDecision,
+  4002: FederationPauseDecision,
+  4003: FederationResumeDecision,
+  4004: FederationSuspendDecision,
+  4005: FederationReconciliationAct,
+  4006: FederationPropertyTransferAct,
 }

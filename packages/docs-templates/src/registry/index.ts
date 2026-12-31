@@ -130,6 +130,16 @@ export * as EducationRidStorageAct from './3012.EducationRidStorageAct'
 export * as EducationGuaranteeStatement from './3013.EducationGuaranteeStatement'
 export * as EducationGuaranteeDecision from './3014.EducationGuaranteeDecision'
 export * as EducationShareWithdrawStatement from './3015.EducationShareWithdrawStatement'
+
+// Федерация v4.0 (задача 99D-9)
+export { federationManifestModeLabel } from './federationDocs'
+export * as FederationAgreement from './4000.FederationAgreement'
+export * as FederationLinkDecision from './4001.FederationLinkDecision'
+export * as FederationPauseDecision from './4002.FederationPauseDecision'
+export * as FederationResumeDecision from './4003.FederationResumeDecision'
+export * as FederationSuspendDecision from './4004.FederationSuspendDecision'
+export * as FederationReconciliationAct from './4005.FederationReconciliationAct'
+export * as FederationPropertyTransferAct from './4006.FederationPropertyTransferAct'
 /**
  * Выведенные номера реестра (16.09.2026): 995, 997, 999, 1101 — шаблоны-двойники
  * «для утверждения советом» оферт Генератора, Благороста, Стола заказов и договора

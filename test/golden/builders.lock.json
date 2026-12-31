@@ -623,5 +623,40 @@
     "file": "src/Actions/3015.EducationShareWithdrawStatement.ts",
     "export": "Factory",
     "sha256": "8b407e52a7880209c31e91708cdcc14da589295691b7eeb2351059a66794b984"
+  },
+  "4000@1.0": {
+    "file": "src/Actions/4000.FederationAgreement.ts",
+    "export": "Factory",
+    "sha256": "3c4daf32ac58b201ef056acc5c484ac011701db3bfd47806c805a0ea6b94eb10"
+  },
+  "4001@1.0": {
+    "file": "src/Actions/4001.FederationLinkDecision.ts",
+    "export": "Factory",
+    "sha256": "e7fc900bc2a0add964099c28bc8bc37b9861e346d9760a96655c94a970a6b58a"
+  },
+  "4002@1.0": {
+    "file": "src/Actions/4002.FederationPauseDecision.ts",
+    "export": "Factory",
+    "sha256": "74a0e3388c862269dd8e0bd954229c710dea44e60fc6e92551f783830ce6526f"
+  },
+  "4003@1.0": {
+    "file": "src/Actions/4003.FederationResumeDecision.ts",
+    "export": "Factory",
+    "sha256": "f2401ecae4ec7dc9e0248da191810225902107de300014800ecbe7bb3be1d07f"
+  },
+  "4004@1.0": {
+    "file": "src/Actions/4004.FederationSuspendDecision.ts",
+    "export": "Factory",
+    "sha256": "d8e82089dd207d0f7b0b73ee37d907a27ac8312937dd40eef1ae697a95facc04"
+  },
+  "4005@1.0": {
+    "file": "src/Actions/4005.FederationReconciliationAct.ts",
+    "export": "Factory",
+    "sha256": "3334c2fc01602a21845c9bc164b9ef44eb6e852b035248368d9fbf11be70a4b5"
+  },
+  "4006@1.0": {
+    "file": "src/Actions/4006.FederationPropertyTransferAct.ts",
+    "export": "Factory",
+    "sha256": "689734d008af90b2fabab88b94bd61928d581e37fca7b031a7dfec2eaac4f63b"
   }
 }

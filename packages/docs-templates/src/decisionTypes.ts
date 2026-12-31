@@ -7,6 +7,10 @@ import {
   DecisionOfParticipantExit, // 201
   EducationGuaranteeDecision, // 3014
   EducationRidDecision, // 3009
+  FederationLinkDecision, // 4001
+  FederationPauseDecision, // 4002
+  FederationResumeDecision, // 4003
+  FederationSuspendDecision, // 4004
   FreeDecision,
   MarketplaceInvestPropertyDecision, // 1121
   MarketplaceReturnCancelDecision, // 1117
@@ -39,7 +43,7 @@ export interface IDecisionTypeInfo {
    * участок» их нет, его ставит председатель, и до установки решений участка у
    * кооператива не бывает.
    */
-  extension: 'capital' | 'market' | 'trustee' | 'edubridge' | null
+  extension: 'capital' | 'market' | 'trustee' | 'edubridge' | 'federation' | null
 }
 
 /**
@@ -171,6 +175,34 @@ export const decisionTypesRegistry: Record<string, IDecisionTypeInfo> = {
     description: 'Заявление участника об аннулировании подписки на курс по гарантийным условиям ЦПП «Образование» с возвратом взноса.',
     protocol_registry_id: EducationGuaranteeDecision.registry_id,
     extension: 'edubridge',
+  },
+  iclink: {
+    type: 'iclink',
+    title: 'Установление федеративной связи',
+    description: 'Предложение о создании федеративной связи с кооперативом-партнёром и утверждении параметров ребра (валюта, лимит сальдо, манифест совместимости).',
+    protocol_registry_id: FederationLinkDecision.registry_id,
+    extension: 'federation',
+  },
+  icpause: {
+    type: 'icpause',
+    title: 'Временная приостановка федеративной связи',
+    description: 'Предложение о временной приостановке (paused) федеративной связи без прекращения взаимного членства и с доведением открытых операций.',
+    protocol_registry_id: FederationPauseDecision.registry_id,
+    extension: 'federation',
+  },
+  icresume: {
+    type: 'icresume',
+    title: 'Возобновление федеративной связи',
+    description: 'Предложение об отмене временной приостановки и возобновлении федеративной связи в активном статусе.',
+    protocol_registry_id: FederationResumeDecision.registry_id,
+    extension: 'federation',
+  },
+  icsuspend: {
+    type: 'icsuspend',
+    title: 'Выход из федеративной связи',
+    description: 'Предложение о прекращении федеративной связи (suspended) с доведением открытых операций и подписанием итогового Акта сверки.',
+    protocol_registry_id: FederationSuspendDecision.registry_id,
+    extension: 'federation',
   },
 }
 
